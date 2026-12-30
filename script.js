@@ -538,6 +538,49 @@ document.querySelectorAll(
 });
 
 
+// SETINHAS PARA PASSAR AS FOTOS DOS IMÓVEIS EM DESTAQUE
+// Funciona em todo bloco com a classe "photo-carousel".
+// Para adicionar uma foto, basta colocar mais uma <img> dentro de "photo-track".
+
+document.querySelectorAll(".photo-carousel").forEach((carousel) => {
+
+  const track = carousel.querySelector(".photo-track");
+  const count = carousel.querySelector(".photo-count");
+  const total = track.querySelectorAll("img").length;
+
+  let current = 0;
+  let scrollTimer;
+
+  function setCurrent(index) {
+    current = index;
+    count.textContent = `${current + 1}/${total}`;
+  }
+
+  // Depois da última foto, volta para a primeira.
+  function goTo(index) {
+    setCurrent((index + total) % total);
+    track.scrollTo({ left: current * track.clientWidth });
+  }
+
+  carousel.querySelector(".photo-prev")
+    .addEventListener("click", () => goTo(current - 1));
+
+  carousel.querySelector(".photo-next")
+    .addEventListener("click", () => goTo(current + 1));
+
+  // Atualiza o número quando a pessoa passa a foto com o dedo.
+  track.addEventListener("scroll", () => {
+    clearTimeout(scrollTimer);
+    scrollTimer = setTimeout(() => {
+      setCurrent(Math.round(track.scrollLeft / track.clientWidth));
+    }, 100);
+  }, { passive: true });
+
+  setCurrent(0);
+
+});
+
+
 // WHATSAPP FIXO
 
 (function () {

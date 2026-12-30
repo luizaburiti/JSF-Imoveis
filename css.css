@@ -3646,6 +3646,218 @@ html.js-scroll .scroll-reveal.is-visible {
 
 
 /* =========================================
+   IMÓVEIS EM DESTAQUE (fotos com setinhas)
+========================================= */
+
+.featured-properties {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 430px), 1fr));
+  gap: 28px;
+  margin-bottom: 28px;
+}
+
+.featured-card {
+  overflow: hidden;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 12px 35px rgba(16, 47, 84, .1);
+}
+
+.photo-carousel {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #dce9f7;
+}
+
+.photo-track {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.photo-track::-webkit-scrollbar {
+  display: none;
+}
+
+.photo-track img {
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.photo-arrow {
+  position: absolute;
+  top: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-top: -22px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .92);
+  color: #102f54;
+  font-size: 16px;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(8, 43, 83, .25);
+  transition: background .3s ease, color .3s ease;
+}
+
+.photo-prev {
+  left: 12px;
+}
+
+.photo-next {
+  right: 12px;
+}
+
+.photo-arrow:hover {
+  background: #102f54;
+  color: #fff;
+}
+
+.photo-count {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  padding: 5px 11px;
+  border-radius: 20px;
+  background: rgba(8, 43, 83, .78);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.featured-info {
+  display: flex;
+  flex-direction: column;
+  padding: 30px;
+}
+
+.featured-label {
+  margin-bottom: 10px;
+  color: #2475b9;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.featured-info h3 {
+  margin-bottom: 12px;
+  color: #102f54;
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.featured-info p {
+  margin-bottom: 18px;
+  color: #56687d;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.featured-list {
+  display: grid;
+  gap: 11px;
+  margin-bottom: 24px;
+  list-style: none;
+}
+
+.featured-list li {
+  display: flex;
+  gap: 12px;
+  color: #40536a;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.featured-list i {
+  flex: 0 0 20px;
+  margin-top: 2px;
+  color: #2475b9;
+  font-size: 15px;
+  text-align: center;
+}
+
+/* No computador, um destaque sozinho fica com a foto ao lado do texto */
+@media (min-width: 901px) {
+  .featured-card:only-child {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+  }
+
+  .featured-card:only-child .photo-carousel {
+    min-height: 480px;
+    aspect-ratio: auto;
+  }
+
+  .featured-card:only-child .featured-info {
+    justify-content: center;
+    padding: 36px;
+  }
+
+  .featured-card:only-child .ebook-button {
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .featured-properties {
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  .featured-card {
+    border-radius: 14px;
+  }
+
+  .photo-carousel {
+    aspect-ratio: 4 / 3;
+  }
+
+  .featured-info {
+    padding: 20px 18px;
+  }
+
+  .featured-info h3 {
+    margin-bottom: 8px;
+    font-size: 21px;
+  }
+
+  .featured-info p {
+    margin-bottom: 14px;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .featured-list {
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+
+  .featured-list li {
+    font-size: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo-track {
+    scroll-behavior: auto;
+  }
+}
+
+
+/* =========================================
    SEÇÃO SENNA POWER
 ========================================= */
 
