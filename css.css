@@ -3657,6 +3657,8 @@ html.js-scroll .scroll-reveal.is-visible {
 }
 
 .featured-card {
+  display: flex;
+  flex-direction: column;
   overflow: hidden;
   border-radius: 20px;
   background: #fff;
@@ -3738,6 +3740,7 @@ html.js-scroll .scroll-reveal.is-visible {
 
 .featured-info {
   display: flex;
+  flex: 1;
   flex-direction: column;
   padding: 30px;
 }

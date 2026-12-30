@@ -546,7 +546,8 @@ document.querySelectorAll(".photo-carousel").forEach((carousel) => {
 
   const track = carousel.querySelector(".photo-track");
   const count = carousel.querySelector(".photo-count");
-  const total = track.querySelectorAll("img").length;
+  const photos = track.querySelectorAll("img");
+  const total = photos.length;
 
   let current = 0;
   let scrollTimer;
@@ -556,10 +557,17 @@ document.querySelectorAll(".photo-carousel").forEach((carousel) => {
     count.textContent = `${current + 1}/${total}`;
   }
 
+  // Carrega antes as fotos vizinhas, para não aparecer em branco ao passar.
+  function loadNeighbors() {
+    photos[(current + 1) % total].loading = "eager";
+    photos[(current - 1 + total) % total].loading = "eager";
+  }
+
   // Depois da última foto, volta para a primeira.
   function goTo(index) {
     setCurrent((index + total) % total);
     track.scrollTo({ left: current * track.clientWidth });
+    loadNeighbors();
   }
 
   carousel.querySelector(".photo-prev")
@@ -573,8 +581,11 @@ document.querySelectorAll(".photo-carousel").forEach((carousel) => {
     clearTimeout(scrollTimer);
     scrollTimer = setTimeout(() => {
       setCurrent(Math.round(track.scrollLeft / track.clientWidth));
+      loadNeighbors();
     }, 100);
   }, { passive: true });
+
+  photos[0].addEventListener("load", loadNeighbors, { once: true });
 
   setCurrent(0);
 
